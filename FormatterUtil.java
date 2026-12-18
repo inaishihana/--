@@ -1,33 +1,40 @@
+
 package 電卓;
 
 import java.math.BigDecimal;
 import java.text.DecimalFormat;
 
+/**
+ * 数値の表示形式を整えるクラス
+ */
 public class FormatterUtil {
 
     /**
-     * BigDecimal型の数値を表示用文字列に変換する
+     * 数値を画面表示用の文字列に変換する
      *
-     * @param value 変換する数値
+     * @param v 表示する数値
+     * @param maxDigits 最大表示桁数
      * @return 表示用文字列
      */
-    public static String format(BigDecimal value) {
+    public static String formatForDisplay(
+            BigDecimal v, int maxDigits) {
 
-        String normal = value.stripTrailingZeros().toPlainString();
+        // 小数点以下の不要な0を取り除く
+        String value = v.stripTrailingZeros().toPlainString();
 
-        int digits = normal.replace("-", "")
-                .replace(".", "")
-                .length();
+        // 符号と小数点を除いた数字の桁数を数える
+        int digits = value.replace("-", "")
+                          .replace(".", "")
+                          .length();
 
-        // 8桁以内の場合は通常表示
-        if (digits <= 8) {
-            return normal;
+        // 最大桁数以内なら通常表示
+        if (digits <= maxDigits) {
+            return value;
         }
 
-        // 8桁を超える場合は指数表記
+        // 最大桁数を超えた場合は指数表示
         DecimalFormat df = new DecimalFormat("0.0000000E0");
 
-        return df.format(value).replace("E", "e");
+        return df.format(v).replace("E", "e");
     }
 }
-

@@ -1,25 +1,35 @@
+
 package 電卓;
 
+/**
+ * ModelとViewをつなぐコントローラー
+ */
 public class CalculatorController {
 
+    /** 計算処理を担当するModel */
     private final CalculatorModel model;
+
+    /** 画面表示を担当するView */
     private final CalculatorFrame view;
 
     /**
-     * コントローラを生成する
+     * コンストラクタ
      *
-     * @param model 電卓のモデル
-     * @param view 電卓の画面
+     * @param model 計算処理
+     * @param view 画面表示
      */
-    public CalculatorController(CalculatorModel model, CalculatorFrame view) {
+    public CalculatorController(
+            CalculatorModel model,
+            CalculatorFrame view) {
+
         this.model = model;
         this.view = view;
     }
 
     /**
-     * 数字入力
+     * 数字ボタンを押したときの処理
      *
-     * @param ch 入力された数字
+     * @param ch 入力する数字
      */
     public void onDigit(char ch) {
         model.appendDigit(ch);
@@ -27,7 +37,7 @@ public class CalculatorController {
     }
 
     /**
-     * 小数点入力
+     * 小数点ボタンを押したときの処理
      */
     public void onDot() {
         model.appendDot();
@@ -35,53 +45,54 @@ public class CalculatorController {
     }
 
     /**
-     * 演算子入力
+     * 演算子ボタンを押したときの処理
      *
-     * @param op 入力された演算子
+     * @param op 演算子
      */
     public void onOperator(Operator op) {
+
         try {
             model.inputOperator(op);
             refresh();
+
         } catch (ArithmeticException e) {
-            showError(e);
+            showError();
         }
     }
 
     /**
-     * 計算実行
+     * イコールボタンを押したときの処理
      */
     public void onEquals() {
+
         try {
             model.equalsOp();
             refresh();
+
         } catch (ArithmeticException e) {
-            showError(e);
+            showError();
         }
     }
 
     /**
-     * クリア
+     * クリアボタンを押したときの処理
      */
     public void onClear() {
-        model.clear();
+        model.clearAll();
         refresh();
     }
 
     /**
-     * 表示更新
+     * 画面表示を更新する
      */
     private void refresh() {
         view.setDisplay(model.getDisplayText());
     }
 
     /**
-     * エラー処理
-     *
-     * @param e 発生した例外
+     * エラーメッセージを画面に表示する
      */
-    private void showError(ArithmeticException e) {
-        ErrorHandler.handle(e);
+    private void showError() {
         refresh();
     }
 }
